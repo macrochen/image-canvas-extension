@@ -1,0 +1,10 @@
+{
+  "manifest_version": 3,
+  "name": "Image Canvas",
+  "version": "1.0",
+  "description": "An image canvas plugin. Click the icon to open a canvas in a new tab.",
+  "action": {},
+  "background": {
+    "service_worker": "background.js"
+  }
+}
