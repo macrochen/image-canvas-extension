@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>图片剪贴板画布</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
     <style>
         :root {
             --bg-color: #f0f2f5;
@@ -248,5 +251,16 @@
     </div>
 
     <script src="image_canvas.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').then(reg => {
+            console.log('Service Worker registered', reg);
+          }).catch(err => {
+            console.log('Service Worker registration failed', err);
+          });
+        });
+      }
+    </script>
 </body>
 </html>
